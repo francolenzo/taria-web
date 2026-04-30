@@ -1,0 +1,44 @@
+---
+---
+
+<header class="nav">
+  <div class="container nav-inner">
+    <a href="#top" class="logo">
+      <span class="logo-mark">T</span>
+      Taria
+    </a>
+    <nav class="nav-links">
+      <a href="#como-funciona">Cómo funciona</a>
+      <a href="#casos">Casos de uso</a>
+      <a href="#precios">Precios</a>
+    </nav>
+    <a href="#cta" class="btn btn-primary nav-cta">Pedir demo</a>
+    <button class="hamburger" id="hamburger" aria-label="Menú" aria-expanded="false">
+      <span></span>
+    </button>
+  </div>
+</header>
+
+<div class="mobile-menu" id="mobile-menu">
+  <a href="#como-funciona">Cómo funciona</a>
+  <a href="#casos">Casos de uso</a>
+  <a href="#precios">Precios</a>
+  <a href="#cta" class="btn btn-primary">Pedir demo</a>
+</div>
+
+<script>
+  const hamburger = document.getElementById('hamburger')!;
+  const menu = document.getElementById('mobile-menu')!;
+
+  hamburger.addEventListener('click', () => {
+    const open = menu.classList.toggle('open');
+    hamburger.setAttribute('aria-expanded', String(open));
+  });
+
+  menu.querySelectorAll('a').forEach((a) => {
+    a.addEventListener('click', () => {
+      menu.classList.remove('open');
+      hamburger.setAttribute('aria-expanded', 'false');
+    });
+  });
+</script>

@@ -1,0 +1,22 @@
+---
+const logos = [
+  { name: 'Óptica Rivadavia', glyph: 'OR' },
+  { name: 'Peluquería Estilo', glyph: 'PE' },
+  { name: 'Consultorio Dra. López', glyph: 'CL' },
+  { name: 'Pádel Palermo', glyph: 'PP' },
+];
+---
+
+<section class="logos">
+  <div class="container">
+    <div class="logos-label">Ya usan Taria</div>
+    <div class="logos-row">
+      {logos.map((l) => (
+        <span class="logo-item">
+          <span class="glyph">{l.glyph}</span>
+          {l.name}
+        </span>
+      ))}
+    </div>
+  </div>
+</section>

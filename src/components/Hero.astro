@@ -1,0 +1,180 @@
+---
+---
+
+<section class="hero" id="top">
+  <div class="container hero-grid">
+    <div class="hero-copy reveal">
+      <span class="pill">
+        <span class="star">✦</span>
+        15 días de prueba gratis
+      </span>
+      <h1 class="heading">
+        Tu negocio atiende <span class="accent">24/7</span>, sin que vos muevas un dedo.
+      </h1>
+      <p class="lede">
+        Taria conecta WhatsApp con inteligencia artificial para gestionar turnos, reservas y pagos,
+        y atender clientes automáticamente — para ópticas, peluquerías, consultorios, canchas
+        deportivas y más.
+      </p>
+      <div class="hero-ctas">
+        <a href="#cta" class="btn btn-primary btn-lg">Empezar prueba gratis</a>
+        <a href="#como-funciona" class="link-arrow">Ver cómo funciona ↓</a>
+      </div>
+    </div>
+
+    <div class="reveal">
+      <div class="phone-stage">
+        <div class="float-tag t1">
+          <span class="dot"></span>
+          <span id="float-tag-label">Turno reservado</span>
+        </div>
+        <div class="float-tag t2">⚡ Respuesta en 2s</div>
+
+        <div class="phone">
+          <div class="phone-screen">
+            <div class="phone-notch"></div>
+            <div class="chat-header">
+              <span class="chat-back">‹</span>
+              <div class="chat-avatar" id="chat-avatar">PP</div>
+              <div>
+                <div class="chat-name" id="chat-name">Pádel Palermo</div>
+                <div class="chat-status">en línea</div>
+              </div>
+              <div class="chat-icons">
+                <span>📹</span>
+                <span>📞</span>
+              </div>
+            </div>
+            <div class="chat-body" id="chat-body">
+              <div class="chat-day">HOY</div>
+            </div>
+            <div class="chat-compose">
+              <span style="font-size:18px;color:#7a8a93">😊</span>
+              <div class="input">Escribí un mensaje</div>
+              <div class="send">➤</div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<script>
+  const SCENARIOS = [
+    {
+      key: 'deportivo',
+      name: 'Pádel Palermo',
+      avatar: 'PP',
+      tag: 'Cancha reservada',
+      messages: [
+        { side: 'out', text: 'Hola, hay cancha de pádel para mañana a la tarde?', time: '19:48' },
+        { side: 'in',  text: '¡Hola! 🎾 Tengo cancha 2 a las 18:00 y cancha 3 a las 19:30. Son $8.000 la hora.', time: '19:48' },
+        { side: 'out', text: 'Dale, la 18hs', time: '19:49' },
+        { side: 'in',  text: 'Te paso el link de pago. Apenas confirmes, te llega la reserva. 👌', time: '19:49' },
+      ],
+    },
+    {
+      key: 'optica',
+      name: 'Óptica San Martín',
+      avatar: 'OS',
+      tag: 'Turno reservado',
+      messages: [
+        { side: 'out', text: '¡Hola! Quería pedir turno para examen de vista', time: '14:02' },
+        { side: 'in',  text: '¡Hola! Con gusto te ayudo 😊 ¿Para cuándo necesitás el turno?', time: '14:02' },
+        { side: 'out', text: 'Para esta semana si es posible', time: '14:03' },
+        { side: 'in',  text: 'Tenemos disponibilidad el jueves 8/5 a las 10:30 y el viernes 9/5 a las 15:00. ¿Cuál te viene mejor?', time: '14:03' },
+      ],
+    },
+    {
+      key: 'peluqueria',
+      name: 'Peluquería Estilo',
+      avatar: 'PE',
+      tag: 'Reserva confirmada',
+      messages: [
+        { side: 'out', text: 'Hola, quería reservar corte y barba con Mati', time: '11:14' },
+        { side: 'in',  text: '¡Buenas! 💈 Mati tiene lugar el sábado 10/5 a las 11:00 o a las 16:30. ¿Te sirve alguno?', time: '11:14' },
+        { side: 'out', text: 'Las 16:30 ✌️', time: '11:15' },
+        { side: 'in',  text: '¡Listo! Te confirmé sábado 16:30. Te mando recordatorio 24h antes.', time: '11:15' },
+      ],
+    },
+    {
+      key: 'consultorio',
+      name: 'Consultorio Dra. López',
+      avatar: 'CL',
+      tag: 'Turno asignado',
+      messages: [
+        { side: 'out', text: 'Buenas, necesito turno con la Dra. López', time: '09:30' },
+        { side: 'in',  text: '¡Hola! ¿Es consulta general o control? Y por favor, ¿obra social?', time: '09:30' },
+        { side: 'out', text: 'Control. OSDE', time: '09:31' },
+        { side: 'in',  text: 'Perfecto. Tengo martes 13/5 a las 17:00. Te derivo con la secretaria para confirmar. ✅', time: '09:31' },
+      ],
+    },
+  ];
+
+  const chatBody = document.getElementById('chat-body')!;
+  const chatAvatar = document.getElementById('chat-avatar')!;
+  const chatName = document.getElementById('chat-name')!;
+  const floatTagLabel = document.getElementById('float-tag-label')!;
+
+  const sleep = (ms: number) => new Promise<void>((r) => setTimeout(r, ms));
+
+  let currentScenarioIdx = 0;
+  let cancelled = false;
+
+  async function runScenario(s: typeof SCENARIOS[0]) {
+    chatAvatar.textContent = s.avatar;
+    chatName.textContent = s.name;
+    floatTagLabel.textContent = s.tag;
+
+    chatBody.innerHTML = '<div class="chat-day">HOY</div>';
+
+    for (const msg of s.messages) {
+      if (cancelled) return;
+
+      if (msg.side === 'in') {
+        const typing = document.createElement('div');
+        typing.className = 'bubble in typing';
+        typing.innerHTML = '<span></span><span></span><span></span>';
+        chatBody.appendChild(typing);
+        chatBody.scrollTop = chatBody.scrollHeight;
+        await sleep(1100);
+        if (cancelled) return;
+        chatBody.removeChild(typing);
+      } else {
+        await sleep(700);
+      }
+
+      if (cancelled) return;
+
+      const bubble = document.createElement('div');
+      bubble.className = `bubble ${msg.side}`;
+      const readTick = msg.side === 'out' ? '<span class="read"> ✓✓</span>' : '';
+      bubble.innerHTML = `${msg.text}<span class="time">${msg.time}${readTick}</span>`;
+      chatBody.appendChild(bubble);
+      chatBody.scrollTop = chatBody.scrollHeight;
+      await sleep(900);
+    }
+
+    await sleep(4000);
+  }
+
+  async function loop() {
+    while (true) {
+      if (cancelled) return;
+      await runScenario(SCENARIOS[currentScenarioIdx]);
+      currentScenarioIdx = (currentScenarioIdx + 1) % SCENARIOS.length;
+    }
+  }
+
+  loop();
+
+  document.addEventListener('visibilitychange', () => {
+    if (document.hidden) {
+      cancelled = true;
+    } else {
+      cancelled = false;
+      loop();
+    }
+  });
+</script>

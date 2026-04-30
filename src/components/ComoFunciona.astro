@@ -1,0 +1,28 @@
+---
+const steps = [
+  { n: '1', title: 'Conectás tu WhatsApp', body: 'En menos de 10 minutos, con el flujo guiado de Meta.' },
+  { n: '2', title: 'Configurás tu negocio', body: 'Cargás tus servicios, horarios y preguntas frecuentes desde el panel.' },
+  { n: '3', title: 'Taria atiende por vos', body: 'Los turnos se reservan solos. Vos recibís el resumen cada día.' },
+];
+---
+
+<section class="block" id="como-funciona" style="background:var(--card);border-top:1px solid var(--border);border-bottom:1px solid var(--border)">
+  <div class="container">
+    <div class="section-head reveal">
+      <div class="eyebrow section-eyebrow">Cómo funciona</div>
+      <h2 class="heading">En tres pasos simples</h2>
+      <p>Sin técnicos, sin código, sin complicaciones.</p>
+    </div>
+    <div class="steps">
+      <div class="step-connector" style="left:16.66%;right:16.66%"></div>
+      {steps.map((s, i) => (
+        <div class="step reveal" style={`transition-delay:${i * 100}ms`}>
+          <div class="step-num">{s.n}</div>
+          <div class="step-tag">{s.n}</div>
+          <h3>{s.title}</h3>
+          <p>{s.body}</p>
+        </div>
+      ))}
+    </div>
+  </div>
+</section>

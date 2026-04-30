@@ -1,0 +1,50 @@
+---
+const cases = [
+  {
+    icon: '🏥',
+    title: 'Consultorios médicos',
+    desc: 'Gestión por especialidad con preguntas previas al turno. Ideal para medicina, psicología, kinesiología, nutrición y más.',
+    tag: 'Turnos + Derivación',
+  },
+  {
+    icon: '🛍️',
+    title: 'Comercios',
+    desc: 'Para peluquerías, ópticas, estética, barberías y locales con turnos. Reservas por servicio y recordatorios automáticos.',
+    tag: 'Turnos + Recordatorios',
+  },
+  {
+    icon: '⚽',
+    title: 'Espacios deportivos',
+    desc: 'Canchas de fútbol, pádel, tenis y más. Reservas por cancha y horario. El cliente elige, recibe confirmación por WhatsApp. Sin planillas, sin grupos de WhatsApp.',
+    tag: 'Reservas + Pagos',
+  },
+];
+---
+
+<section class="block" id="casos">
+  <div class="container">
+    <div class="section-head reveal">
+      <div class="eyebrow section-eyebrow">Casos de uso</div>
+      <h2 class="heading">Para todo tipo de negocios</h2>
+      <p>Lo configurás una vez. Taria habla como tu negocio habla.</p>
+    </div>
+    <div class="cases-grid">
+      {cases.map((c, i) => (
+        <div class="case-card reveal" style={`transition-delay:${i * 80}ms`}>
+          <div class="case-icon">{c.icon}</div>
+          <div class="case-body">
+            <h3>{c.title}</h3>
+            <p>{c.desc}</p>
+            <span class="tag">{c.tag}</span>
+          </div>
+        </div>
+      ))}
+      <div class="case-card alt reveal" style="transition-delay:240ms">
+        <div class="case-icon">✨</div>
+        <h3>¿Otro rubro?</h3>
+        <p>Cualquier negocio que atienda por WhatsApp puede usar Taria. Te ayudamos a configurarlo.</p>
+        <a href="#cta" class="btn btn-primary">Hablá con nosotros</a>
+      </div>
+    </div>
+  </div>
+</section>

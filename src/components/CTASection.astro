@@ -1,0 +1,107 @@
+---
+---
+
+<section class="block" id="cta">
+  <div class="container">
+    <div class="cta-block reveal">
+      <div class="cta-inner">
+        <div id="cta-success" class="cta-success">
+          <div class="check">✓</div>
+          <h3 id="success-title">¡Listo!</h3>
+          <p>Te mandamos un email con los próximos pasos. Revisá tu bandeja de entrada.</p>
+        </div>
+
+        <div id="cta-form-wrap">
+          <h2>Empezá tu prueba de 15 días gratis</h2>
+          <p>Sin tarjeta de crédito. Configuración en el día. Cancelás cuando querés.</p>
+          <form class="cta-form" id="cta-form" novalidate>
+            <div class="field" id="field-email">
+              <label for="f-email">Email</label>
+              <input type="email" id="f-email" name="email" placeholder="tu@email.com" autocomplete="email" />
+              <div class="err" id="err-email"></div>
+            </div>
+            <div class="field" id="field-business">
+              <label for="f-business">Nombre del negocio</label>
+              <input type="text" id="f-business" name="negocio" placeholder="Ej: Óptica San Martín" />
+              <div class="err" id="err-business"></div>
+            </div>
+            <div class="field select-wrap" id="field-industry">
+              <label for="f-industry">¿Cuál es tu rubro?</label>
+              <select id="f-industry" name="rubro">
+                <option value="">Elegí una opción</option>
+                <option value="consultorio">Consultorio médico (medicina, psicología, etc.)</option>
+                <option value="comercio">Comercio (peluquería, óptica, estética…)</option>
+                <option value="deportivo">Cancha / Espacio deportivo</option>
+                <option value="otro">Otro</option>
+              </select>
+              <div class="err" id="err-industry"></div>
+            </div>
+            <button type="submit" class="cta-submit" id="cta-btn">
+              Empezar prueba gratis →
+            </button>
+          </form>
+          <div class="cta-foot">Ya atendemos más de 200 negocios en Argentina</div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<script>
+  const form = document.getElementById('cta-form') as HTMLFormElement;
+  const btn = document.getElementById('cta-btn') as HTMLButtonElement;
+  const formWrap = document.getElementById('cta-form-wrap')!;
+  const successEl = document.getElementById('cta-success')!;
+  const successTitle = document.getElementById('success-title')!;
+
+  function setError(fieldId: string, errId: string, msg: string) {
+    document.getElementById(fieldId)!.classList.toggle('error', !!msg);
+    document.getElementById(errId)!.textContent = msg;
+  }
+
+  form.addEventListener('submit', async (e) => {
+    e.preventDefault();
+
+    const email = (form.elements.namedItem('email') as HTMLInputElement).value.trim();
+    const negocio = (form.elements.namedItem('negocio') as HTMLInputElement).value.trim();
+    const rubro = (form.elements.namedItem('rubro') as HTMLSelectElement).value;
+
+    let valid = true;
+    if (!email || !/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(email)) {
+      setError('field-email', 'err-email', 'Ingresá un email válido');
+      valid = false;
+    } else {
+      setError('field-email', 'err-email', '');
+    }
+    if (!negocio) {
+      setError('field-business', 'err-business', 'Ingresá el nombre de tu negocio');
+      valid = false;
+    } else {
+      setError('field-business', 'err-business', '');
+    }
+    if (!rubro) {
+      setError('field-industry', 'err-industry', 'Elegí un rubro');
+      valid = false;
+    } else {
+      setError('field-industry', 'err-industry', '');
+    }
+    if (!valid) return;
+
+    btn.disabled = true;
+    btn.textContent = 'Enviando…';
+
+    try {
+      await fetch('https://api.taria.io/leads', {
+        method: 'POST',
+        headers: { 'Content-Type': 'application/json' },
+        body: JSON.stringify({ email, negocio, rubro }),
+      });
+    } catch {
+      // fail silently — show success anyway to not block the user
+    }
+
+    successTitle.textContent = `¡Listo, ${negocio}!`;
+    formWrap.style.display = 'none';
+    successEl.classList.add('visible');
+  });
+</script>

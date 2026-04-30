@@ -1,0 +1,75 @@
+---
+const plans = [
+  {
+    name: 'Básico',
+    tagline: 'Para empezar a automatizar.',
+    price: '29',
+    features: [
+      '1 número de WhatsApp',
+      '300 conversaciones / mes',
+      'Turnos y reservas básicas',
+      'FAQ automático',
+      'Panel de gestión',
+    ],
+    cta: 'Empezar gratis',
+    featured: false,
+  },
+  {
+    name: 'Profesional',
+    tagline: 'Lo que la mayoría de negocios eligen.',
+    price: '79',
+    features: [
+      'Conversaciones ilimitadas',
+      'Turnos y reservas integradas',
+      'Cobros y pagos por WhatsApp',
+      'Recordatorios automáticos',
+      'Soporte prioritario',
+    ],
+    cta: 'Empezar gratis',
+    featured: true,
+  },
+  {
+    name: 'Agencia',
+    tagline: 'Para gestionar varios clientes.',
+    price: null,
+    features: [
+      'Múltiples negocios',
+      'Panel unificado',
+      'Acceso a la API',
+      'Soporte dedicado',
+    ],
+    cta: 'Hablar con ventas',
+    featured: false,
+  },
+];
+---
+
+<section class="block" id="precios" style="background:var(--card);border-top:1px solid var(--border);border-bottom:1px solid var(--border)">
+  <div class="container">
+    <div class="section-head reveal">
+      <div class="eyebrow section-eyebrow">Precios</div>
+      <h2 class="heading">Precios simples, sin sorpresas</h2>
+      <p>Todos los planes incluyen 15 días de prueba gratuita.</p>
+    </div>
+    <div class="pricing-grid">
+      {plans.map((p, i) => (
+        <div class={`price-card${p.featured ? ' featured' : ''} reveal`} style={`transition-delay:${i * 80}ms`}>
+          {p.featured && <span class="price-badge">Más popular</span>}
+          <div class="price-name">{p.name}</div>
+          <div class="price-tagline">{p.tagline}</div>
+          <div class="price-amount">
+            {p.price
+              ? <><span class="num">${p.price}</span><span class="per">USD / mes</span></>
+              : <span class="num" style="font-size:32px">Consultar</span>
+            }
+          </div>
+          <ul class="price-list">
+            {p.features.map((f) => <li>{f}</li>)}
+          </ul>
+          <a href="#cta" class={`btn ${p.featured ? 'btn-primary' : 'btn-light'}`}>{p.cta}</a>
+        </div>
+      ))}
+    </div>
+    <div class="price-note">Precios en USD. Consultá opciones de pago en ARS.</div>
+  </div>
+</section>

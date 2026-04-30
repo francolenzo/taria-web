@@ -1,0 +1,38 @@
+---
+const items = [
+  {
+    icon: '🕐',
+    title: 'Siempre disponible',
+    body: 'Responde y reserva a cualquier hora, incluso domingos y feriados. Nunca más un turno o cancha perdida por no poder atender el teléfono.',
+  },
+  {
+    icon: '✨',
+    title: 'Se adapta a tu negocio',
+    body: 'Aprende tus servicios, canchas, horarios y forma de hablar. En días, no meses.',
+  },
+  {
+    icon: '💬',
+    title: 'Sin fricción para el cliente',
+    body: 'El cliente escribe por WhatsApp como siempre. Sin apps, sin formularios, sin aprender nada nuevo.',
+  },
+];
+---
+
+<section class="block" id="por-que">
+  <div class="container">
+    <div class="section-head reveal">
+      <div class="eyebrow section-eyebrow">Por qué Taria</div>
+      <h2 class="heading">Pensado para el dueño del negocio, no para el técnico.</h2>
+      <p>Sin servidores que mantener, sin scripts, sin curva de aprendizaje. Lo conectás y empieza a atender.</p>
+    </div>
+    <div class="value-grid">
+      {items.map((v, i) => (
+        <div class="value-card reveal" style={`transition-delay:${i * 80}ms`}>
+          <div class="value-icon">{v.icon}</div>
+          <h3>{v.title}</h3>
+          <p>{v.body}</p>
+        </div>
+      ))}
+    </div>
+  </div>
+</section>
